@@ -1,0 +1,5 @@
+{# The plugin emits Bootstrap 5 col-* names. Meridian sizes columns from rc-col-N (block-column.scss), so the dead names are dropped. #}
+{% set cls = attributes|replace({'"col-12 ': '"'}) %}
+{% for n in 1..12 %}{% set cls = cls|replace({(' col-md-' ~ n ~ ' '): ' ', ('"col-md-' ~ n ~ ' '): '"', (' col-md-' ~ n ~ '"'): '"', ('"col-md-' ~ n ~ '"'): '""'}) %}{% endfor %}
+{% set cls = cls|replace({' col-md ': ' ', '"col-md ': '"', ' col-md"': '"'}) %}
+<div {{ cls|raw }}><div class="rc-column-inner">{{ children|default('')|raw }}</div></div>
